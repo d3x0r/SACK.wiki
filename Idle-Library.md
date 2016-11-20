@@ -1,4 +1,4 @@
-=idle.h
+#idle.h
 
 Sometimes threads in callbacks need to be dispatched back to their thread start.   (A windows mouse callback that generates a show/hide for instance).  This allows registering thread procs for idle.  These idle routines should check they are for the correct thread; but otherwise can be useful to yield in a callback and allow other work to be done.
 
