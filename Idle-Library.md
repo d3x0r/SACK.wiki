@@ -23,16 +23,25 @@ int myIdleCallback( uintptr_t userData ) {
     }
     return -1;  // will no longer be called on this thread.
 }
-AddIdleProc( myIdleProc, (uintptr_t)"some data; can be a pointer" );
 
+void g(){
+   AddIdleProc( myIdleProc, (uintptr_t)"some data; can be a pointer" );
+}
 
-//-----------
+```
+
+later when doing something, Idle()... or IdleFor()
+```
 
 void f() {
    Idle(); // calls all idle procs.
 }
+```
+
+This calls all idle procs for 2000 millliseconds, if non were on this thread, and this one is really just waiting, this turns into a WakeableSleep()... so this thread can be woken with WakeThread();
+```
 void f() {
-   IdleFor(2000); // calls all idle procs. for 2000 millliseconds, if non were on this thread, and this one is really just waiting, this turns into a WakeableSleep()... so this thread can be woken with WakeThread();
+   IdleFor(2000); 
 }
 
 ```
