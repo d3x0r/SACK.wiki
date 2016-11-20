@@ -5,12 +5,36 @@ http://sack.sourceforge.net/sack__app__registry.html
 This allows procedure registration.  It registers integer values, strings, functions, interfaces and types.
 
 ##Paths
+The following examples are all bad exmaples of paths.
+THe path convention is similar to the windows registry under HKEY_CURRENT_USER/Software...
+
+```
+/library/module/class/...
+
+/sack/psi/control/button/rtti/onDraw = int Draw( PSI_CONTROL pc ); 
+
+/sack/psi++/control/button/....
+
+/<application>/class
+```
+
+These are paths used internally for things like global types and interfaces.
+Functions are generally registered by application.
+```
+/system/global data/<global object name>
+/system/interfaces/<interface>
+```
+
 a PCLASSROOT can be passed as CTEXTSTR class_name or vice versa.
 when building with C++, options are more limited to what you can pass.
 a PCLASSROOT starts with a certain, nontext prefix that can be differentiated between a string and a classroot.
 
-
+Grabbing a PCLASSROOT to work from is a good idea, and saves redunant path typing.
 ```
+PCLASSROOT myRoot = GetClassRoot( "<mylib>/<mymodule>" );
+RegisterIntValue( myRoot, "value", 333 );
+```
+
 // gets a path, does not create
 PCLASSROOT  CheckClassRoot( CTEXTSTR class_name );
 // gets a path, creates if it doesn't exist.
